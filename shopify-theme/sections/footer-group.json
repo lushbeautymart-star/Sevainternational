@@ -1,0 +1,16 @@
+{
+  "name": "Footer Group",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "company_intro": "Seva International Pvt. Ltd. is an international import-export company focused on quality-driven sourcing and trade across Pharmaceutical Medicines, Dry Fruits, and Spices.",
+        "copyright_text": "All rights reserved."
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

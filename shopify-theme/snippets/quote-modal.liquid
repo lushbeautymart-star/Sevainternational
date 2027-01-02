@@ -1,0 +1,81 @@
+<div id="QuoteModal" class="overlay-panel" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="QuoteModalTitle">
+  <div class="overlay-panel__backdrop" data-quote-close></div>
+  <div class="modal-box">
+    <div class="modal-box__head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:6px;">B2B Trade Desk</div>
+        <h2 id="QuoteModalTitle" style="margin:0;font-size:26px;">{{ 'quote_form.title' | t }}</h2>
+        <p id="QuoteModalSubtitle" style="margin:6px 0 0;color:var(--color-text-muted);font-size:14.5px;">{{ 'quote_form.subtitle' | t }}</p>
+      </div>
+      <button type="button" class="icon-btn" data-quote-close aria-label="{{ 'general.accessibility.close' | t }}">
+        {% render 'icons', icon: 'close' %}
+      </button>
+    </div>
+
+    {% form 'contact', id: 'ModalQuoteForm' %}
+      {%- if form.posted_successfully? -%}
+        <div class="form-notice form-notice--success">{{ 'quote_form.success' | t }}</div>
+      {%- endif -%}
+      {%- if form.errors -%}
+        <div class="form-notice form-notice--error">{{ form.errors | default_errors }}</div>
+      {%- endif -%}
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label" for="QuoteFullName">Full Name *</label>
+          <input class="form-input" type="text" id="QuoteFullName" name="contact[Full Name]" required placeholder="Your full name">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="QuoteCompany">Company Name *</label>
+          <input class="form-input" type="text" id="QuoteCompany" name="contact[Company Name]" required placeholder="Registered company name">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="QuoteEmail">Business Email *</label>
+          <input class="form-input" type="email" id="QuoteEmail" name="contact[email]" required placeholder="name@company.com">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="QuotePhone">Phone Number *</label>
+          <input class="form-input" type="tel" id="QuotePhone" name="contact[Phone Number]" required placeholder="+91 / country code">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="QuoteCountry">Country *</label>
+          <input class="form-input" type="text" id="QuoteCountry" name="contact[Country]" required placeholder="Your country">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="QuoteDivision">Product Division *</label>
+          <select class="form-select" id="QuoteDivision" name="contact[Product Division]" required>
+            <option value="Pharmaceuticals - Medicines">Pharmaceuticals - Medicines</option>
+            <option value="Dry Fruits & Spices">Dry Fruits &amp; Spices</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="QuoteProductName">Product Name</label>
+          <input class="form-input" type="text" id="QuoteProductName" name="contact[Product Name]" placeholder="Medicine, dry fruit, or spice">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="QuoteQuantity">Required Quantity *</label>
+          <input class="form-input" type="text" id="QuoteQuantity" name="contact[Required Quantity]" required placeholder="e.g., 500 boxes / 2 MT">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="QuoteTradeType">Import or Export *</label>
+          <select class="form-select" id="QuoteTradeType" name="contact[Import or Export]" required>
+            <option value="Import">Import (Buy from Seva International)</option>
+            <option value="Export">Export (Supply to Seva International)</option>
+            <option value="Distribution Partnership">Distribution Partnership</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="QuoteDestination">Destination Country *</label>
+          <input class="form-input" type="text" id="QuoteDestination" name="contact[Destination Country]" required placeholder="Port / destination country">
+        </div>
+        <div class="form-field form-field--full">
+          <label class="form-label" for="QuoteMessage">Additional Message</label>
+          <textarea class="form-textarea" id="QuoteMessage" name="contact[body]" placeholder="Share packaging specs, Incoterms, certifications, or delivery timeline..."></textarea>
+        </div>
+        <div class="form-field form-field--full">
+          <button type="submit" class="btn btn--primary btn--lg btn--block">Submit Request a Quote</button>
+        </div>
+      </div>
+    {% endform %}
+  </div>
+</div>

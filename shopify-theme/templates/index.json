@@ -1,0 +1,102 @@
+{
+  "sections": {
+    "hero-slider": {
+      "type": "hero-slider",
+      "blocks": {
+        "slide-global": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Seva International Pvt. Ltd.",
+            "heading": "Connecting Global Markets. Delivering Quality.",
+            "subheading": "Your Trusted Partner in Pharmaceutical Medicines, Dry Fruits and Spices.",
+            "primary_label": "Explore Our Products",
+            "primary_url": "#divisions",
+            "secondary_label": "Become a Business Partner",
+            "secondary_url": "#business-enquiry",
+            "secondary_opens_quote": false
+          }
+        },
+        "slide-pharma": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Division 01 — Healthcare Trade",
+            "heading": "Pharmaceutical Sourcing Built for Global Buyers.",
+            "subheading": "Tablets, capsules, syrups, injections and specialized formulations coordinated with professional documentation.",
+            "primary_label": "Explore Pharmaceuticals",
+            "primary_url": "/pages/pharmaceuticals",
+            "secondary_label": "Request a Quote",
+            "secondary_opens_quote": true
+          }
+        },
+        "slide-spices": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Division 02 — Natural Trade",
+            "heading": "Premium Dry Fruits & Authentic Indian Spices.",
+            "subheading": "Sourcing almonds, cashews, pistachios, walnuts, turmeric, cardamom and black pepper for international markets.",
+            "primary_label": "Explore Dry Fruits & Spices",
+            "primary_url": "/pages/dry-fruits-spices",
+            "secondary_label": "Bulk Trade Enquiry",
+            "secondary_opens_quote": true
+          }
+        }
+      },
+      "block_order": ["slide-global", "slide-pharma", "slide-spices"],
+      "settings": {
+        "autoplay": true,
+        "autoplay_speed": 6
+      }
+    },
+    "business-divisions": {
+      "type": "business-divisions",
+      "settings": {
+        "eyebrow": "Our Core Divisions",
+        "heading": "Two Focused Pillars of International Trade",
+        "subtitle": "Seva International Pvt. Ltd. concentrates exclusively on two core verticals to deliver specialized sourcing, responsive coordination, and consistent quality.",
+        "pharma_title": "Pharmaceuticals & Medicines",
+        "pharma_desc": "Connecting businesses with pharmaceutical products through professional sourcing and international trade.",
+        "pharma_cta": "Explore Pharmaceuticals",
+        "dryfruits_title": "Premium Dry Fruits & Spices",
+        "dryfruits_desc": "Discover quality-focused sourcing and trading of premium dry fruits, nuts and spices.",
+        "dryfruits_cta": "Explore Dry Fruits & Spices"
+      }
+    },
+    "why-choose-us": {
+      "type": "why-choose-us",
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "icon": "shield", "title": "Quality-Focused Sourcing", "text": "Structured supplier evaluation and product verification across medicines, dry fruits, and spices." } },
+        "f2": { "type": "feature", "settings": { "icon": "handshake", "title": "Reliable Business Partnerships", "text": "Long-term collaboration built on transparent pricing, clear specifications, and dependable commitments." } },
+        "f3": { "type": "feature", "settings": { "icon": "globe", "title": "International Trade Opportunities", "text": "Cross-border sourcing and export readiness tailored for importers, exporters, and global distributors." } },
+        "f4": { "type": "feature", "settings": { "icon": "briefcase", "title": "Professional Business Coordination", "text": "Dedicated trade desk support from initial quotation through packaging, documentation, and dispatch." } },
+        "f5": { "type": "feature", "settings": { "icon": "users", "title": "Customer-Oriented Approach", "text": "Responsive communication and flexible order quantities designed around each buyer's market needs." } },
+        "f6": { "type": "feature", "settings": { "icon": "layers", "title": "Multiple Product Categories", "text": "Comprehensive range spanning pharmaceutical dosage forms alongside premium nuts, raisins, dates, and spices." } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4", "f5", "f6"],
+      "settings": {}
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "settings": {
+        "pharma_collection": "pharmaceuticals",
+        "dryfruits_collection": "dry-fruits",
+        "spices_collection": "spices"
+      }
+    },
+    "global-trade-banner": {
+      "type": "global-trade-banner",
+      "settings": {}
+    },
+    "business-enquiry": {
+      "type": "business-enquiry",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero-slider",
+    "business-divisions",
+    "why-choose-us",
+    "featured-products",
+    "global-trade-banner",
+    "business-enquiry"
+  ]
+}

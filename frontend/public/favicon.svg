@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="sevaFav" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#102B46"/>
+      <stop offset="100%" stop-color="#1E4D7B"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="12" fill="url(#sevaFav)"/>
+  <path d="M24 8.5L36.5 13.5V23.2C36.5 31.1 31.2 37.8 24 40C16.8 37.8 11.5 31.1 11.5 23.2V13.5L24 8.5Z" fill="#FFFFFF" fill-opacity="0.12" stroke="#C5A15A" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M24 16.5V30.5M17 23.5H31" stroke="#34D399" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="24" cy="23.5" r="2.2" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,11 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Node / CLI caches
+node_modules/
+.shopify/
+*.zip

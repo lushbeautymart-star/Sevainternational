@@ -1,0 +1,20 @@
+export enum Division {
+  PHARMACEUTICALS = 'PHARMACEUTICALS',
+}
+
+export enum EnquiryStatus {
+  NEW = 'NEW',
+  REVIEWING = 'REVIEWING',
+  QUOTED = 'QUOTED',
+  VERIFIED = 'VERIFIED',
+  CLOSED = 'CLOSED',
+}
+
+export enum OrderStatus {
+  PENDING = 'PENDING',
+  CONFIRMED = 'CONFIRMED',
+  PACKED = 'PACKED',
+  DISPATCHED = 'DISPATCHED',
+  DELIVERED = 'DELIVERED',
+  CANCELLED = 'CANCELLED',
+}

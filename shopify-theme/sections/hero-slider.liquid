@@ -1,0 +1,160 @@
+<section class="hero-slider" data-hero-slider data-autoplay="{{ section.settings.autoplay }}" data-autoplay-ms="{{ section.settings.autoplay_speed | times: 1000 }}">
+  {%- for block in section.blocks -%}
+    {%- assign fallback_img = 'hero-global-trade.jpg' -%}
+    {%- if forloop.index == 2 -%}{%- assign fallback_img = 'hero-pharma-trade.jpg' -%}{%- endif -%}
+    {%- if forloop.index == 3 -%}{%- assign fallback_img = 'hero-dryfruits-spices.jpg' -%}{%- endif -%}
+    <div class="hero-slide{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
+      {%- if block.settings.image != blank -%}
+        <img class="hero-slide__bg" src="{{ block.settings.image | image_url: width: 2000 }}" alt="{{ block.settings.heading | escape }}" {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+      {%- else -%}
+        <img class="hero-slide__bg" src="{{ fallback_img | asset_url }}" alt="{{ block.settings.heading | escape }}" {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+      {%- endif -%}
+      <div class="hero-slide__overlay"></div>
+      <div class="container">
+        <div class="hero-slide__content">
+          {%- if block.settings.eyebrow != blank -%}
+            <div class="hero-slide__eyebrow">{{ block.settings.eyebrow }}</div>
+          {%- endif -%}
+          {%- if forloop.first -%}
+            <h1 class="hero-slide__title">{{ block.settings.heading }}</h1>
+          {%- else -%}
+            <h2 class="hero-slide__title">{{ block.settings.heading }}</h2>
+          {%- endif -%}
+          {%- if block.settings.subheading != blank -%}
+            <p class="hero-slide__text">{{ block.settings.subheading }}</p>
+          {%- endif -%}
+          <div class="hero-slide__actions">
+            {%- if block.settings.primary_label != blank -%}
+              <a href="{{ block.settings.primary_url | default: '#divisions' }}" class="btn btn--gold btn--lg">
+                {{ block.settings.primary_label }}
+                {% render 'icons', icon: 'arrow-right' %}
+              </a>
+            {%- endif -%}
+            {%- if block.settings.secondary_label != blank -%}
+              {%- if block.settings.secondary_opens_quote -%}
+                <button type="button" class="btn btn--outline-light btn--lg" data-quote-trigger>
+                  {{ block.settings.secondary_label }}
+                </button>
+              {%- else -%}
+                <a href="{{ block.settings.secondary_url | default: '#business-enquiry' }}" class="btn btn--outline-light btn--lg">
+                  {{ block.settings.secondary_label }}
+                </a>
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  {%- endfor -%}
+
+  {%- if section.blocks.size > 1 -%}
+    <div class="hero-controls">
+      <div class="container hero-controls__inner">
+        <div class="hero-dots" role="tablist" aria-label="Slide navigation">
+          {%- for block in section.blocks -%}
+            <button type="button" class="hero-dot{% if forloop.first %} is-active{% endif %}" aria-label="Go to slide {{ forloop.index }}"></button>
+          {%- endfor -%}
+        </div>
+        <div class="hero-arrows">
+          <button type="button" class="hero-arrow" data-hero-prev aria-label="{{ 'general.accessibility.previous' | t }}">{% render 'icons', icon: 'arrow-left' %}</button>
+          <button type="button" class="hero-arrow" data-hero-next aria-label="{{ 'general.accessibility.next' | t }}">{% render 'icons', icon: 'arrow-right' %}</button>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+<div class="trust-strip">
+  <div class="container">
+    <div class="trust-strip__grid">
+      <div class="trust-strip__item">
+        <div class="trust-strip__icon">{% render 'icons', icon: 'pill' %}</div>
+        <div>
+          <div class="trust-strip__label">Pharmaceuticals Division</div>
+          <div class="trust-strip__sub">Medicines &amp; Formulations</div>
+        </div>
+      </div>
+      <div class="trust-strip__item">
+        <div class="trust-strip__icon">{% render 'icons', icon: 'leaf' %}</div>
+        <div>
+          <div class="trust-strip__label">Dry Fruits &amp; Spices</div>
+          <div class="trust-strip__sub">Nuts, Whole &amp; Ground Spices</div>
+        </div>
+      </div>
+      <div class="trust-strip__item">
+        <div class="trust-strip__icon">{% render 'icons', icon: 'ship' %}</div>
+        <div>
+          <div class="trust-strip__label">Global Logistics</div>
+          <div class="trust-strip__sub">Import &amp; Export Coordination</div>
+        </div>
+      </div>
+      <div class="trust-strip__item">
+        <div class="trust-strip__icon">{% render 'icons', icon: 'shield' %}</div>
+        <div>
+          <div class="trust-strip__label">Quality-Focused Sourcing</div>
+          <div class="trust-strip__sub">Trusted B2B Partnerships</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero Slider",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "checkbox", "id": "autoplay", "label": "Auto-rotate slides", "default": true },
+    { "type": "range", "id": "autoplay_speed", "min": 4, "max": 10, "step": 1, "unit": "s", "label": "Slide duration", "default": 6 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Hero Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Background image" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow label", "default": "Seva International Pvt. Ltd." },
+        { "type": "text", "id": "heading", "label": "Main heading", "default": "Connecting Global Markets. Delivering Quality." },
+        { "type": "textarea", "id": "subheading", "label": "Supporting text", "default": "Your Trusted Partner in Pharmaceutical Medicines, Dry Fruits and Spices." },
+        { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Explore Our Products" },
+        { "type": "url", "id": "primary_url", "label": "Primary button URL" },
+        { "type": "text", "id": "secondary_label", "label": "Secondary button label", "default": "Become a Business Partner" },
+        { "type": "url", "id": "secondary_url", "label": "Secondary button URL" },
+        { "type": "checkbox", "id": "secondary_opens_quote", "label": "Open Request a Quote modal instead of link", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Slider",
+      "blocks": [
+        { "type": "slide" },
+        {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Division 1 — Healthcare Trade",
+            "heading": "Pharmaceutical Sourcing Built for Global Buyers.",
+            "subheading": "Tablets, capsules, syrups, injections and specialized formulations coordinated with professional documentation.",
+            "primary_label": "Explore Pharmaceuticals",
+            "primary_url": "/pages/pharmaceuticals",
+            "secondary_label": "Request a Quote",
+            "secondary_opens_quote": true
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Division 2 — Natural Trade",
+            "heading": "Premium Dry Fruits & Authentic Indian Spices.",
+            "subheading": "Sourcing almonds, cashews, pistachios, walnuts, turmeric, cardamom and black pepper for international markets.",
+            "primary_label": "Explore Dry Fruits & Spices",
+            "primary_url": "/pages/dry-fruits-spices",
+            "secondary_label": "Bulk Trade Enquiry",
+            "secondary_opens_quote": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

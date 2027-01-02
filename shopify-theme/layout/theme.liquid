@@ -1,0 +1,98 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_navy | default: '#102B46' }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+
+  {% render 'meta-tags' %}
+
+  <title>
+    {{ page_title }}
+    {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ settings.company_name | default: shop.name }}{% endunless -%}
+  </title>
+
+  {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- else -%}
+    <meta name="description" content="Seva International Pvt. Ltd. — International import-export partner specializing in Pharmaceutical Medicines, Premium Dry Fruits, and Indian Spices.">
+  {%- endif -%}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  {{ content_for_header }}
+
+  <style>
+    :root {
+      --color-navy: {{ settings.color_navy | default: '#102B46' }};
+      --color-navy-dark: #0A1C2E;
+      --color-navy-light: #1B3F63;
+      --color-emerald: {{ settings.color_emerald | default: '#147D64' }};
+      --color-emerald-dark: #0F624E;
+      --color-emerald-light: #E8F4F0;
+      --color-gold: {{ settings.color_gold | default: '#C5A15A' }};
+      --color-gold-dark: #A6833E;
+      --color-gold-light: #FBF6EC;
+      --color-grey: {{ settings.color_light_grey | default: '#F5F7F9' }};
+      --color-white: {{ settings.color_white | default: '#FFFFFF' }};
+      --color-text: {{ settings.color_text | default: '#1D2B3A' }};
+      --color-text-muted: {{ settings.color_text_muted | default: '#5B6B7C' }};
+      --color-border: #E2E8EE;
+      --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-sm: 0 2px 10px rgba(16, 43, 70, 0.06);
+      --shadow-md: 0 10px 30px rgba(16, 43, 70, 0.09);
+      --shadow-lg: 0 20px 50px rgba(16, 43, 70, 0.14);
+      --container-max: 1320px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+</head>
+<body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.name | handle }}-{{ template.suffix | handle }}{% endif %}">
+  <a class="skip-to-content visually-hidden" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+  {% sections 'header-group' %}
+
+  <main id="MainContent" class="main-content" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  {% render 'cart-drawer' %}
+  {% render 'quote-modal' %}
+
+  <script>
+    window.SevaTheme = {
+      routes: {
+        root_url: '{{ routes.root_url }}',
+        cart_url: '{{ routes.cart_url }}',
+        cart_add_url: '{{ routes.cart_add_url }}.js',
+        cart_change_url: '{{ routes.cart_change_url }}.js',
+        cart_update_url: '{{ routes.cart_update_url }}.js',
+        cart_get_url: '{{ routes.cart_url }}.js',
+        search_url: '{{ routes.search_url }}'
+      },
+      moneyFormat: {{ shop.money_format | json }}
+    };
+  </script>
+  <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+</body>
+</html>

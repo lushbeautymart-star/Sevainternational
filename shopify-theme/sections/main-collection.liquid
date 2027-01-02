@@ -1,0 +1,56 @@
+<section class="page-hero" style="padding:72px 0;">
+  <img class="page-hero__bg" src="{%- if collection.handle contains 'pharma' -%}{{ 'hero-pharma-trade.jpg' | asset_url }}{%- else -%}{{ 'hero-dryfruits-spices.jpg' | asset_url }}{%- endif -%}" alt="{{ collection.title | escape }}">
+  <div class="page-hero__overlay"></div>
+  <div class="container">
+    <div class="page-hero__content">
+      <nav class="breadcrumbs"><a href="{{ routes.root_url }}">Home</a> <span>/</span> <a href="/collections">Collections</a> <span>/</span> <span>{{ collection.title }}</span></nav>
+      <h1 class="page-hero__title">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}
+        <p class="page-hero__text">{{ collection.description | strip_html }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    {%- paginate collection.products by 16 -%}
+      <div class="collection-toolbar">
+        <div style="font-size:14px;color:var(--color-text-muted);font-weight:600;">
+          {{ 'collections.general.items_count' | t: count: collection.products_count }}
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <label for="SortBy" style="font-size:13.5px;font-weight:600;color:var(--color-navy);">{{ 'collections.general.sort_by' | t }}:</label>
+          <select id="SortBy" class="form-select" style="width:auto;padding:8px 12px;" onchange="location.search='?sort_by='+this.value;">
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected{% endif %}>{{ option.name }}</option>
+            {%- endfor -%}
+          </select>
+        </div>
+      </div>
+
+      {%- if collection.products.size > 0 -%}
+        <div class="products-grid">
+          {%- for product in collection.products -%}
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        </div>
+        {%- if paginate.pages > 1 -%}
+          <div class="pagination">{{ paginate | default_pagination }}</div>
+        {%- endif -%}
+      {%- else -%}
+        <div style="text-align:center;padding:64px 24px;background:var(--color-grey);border-radius:var(--radius-lg);">
+          <p style="font-size:16px;color:var(--color-text-muted);margin-bottom:20px;">{{ 'collections.general.no_matches' | t }}</p>
+          <button type="button" class="btn btn--primary" data-quote-trigger data-product-division="{{ collection.title | escape }}">Request a Quote</button>
+        </div>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": []
+}
+{% endschema %}

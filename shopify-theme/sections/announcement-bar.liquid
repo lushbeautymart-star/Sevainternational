@@ -1,0 +1,25 @@
+{%- if section.settings.enabled -%}
+  <div class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container announcement-bar__inner">
+      <span class="announcement-bar__badge" aria-hidden="true"></span>
+      <span>{{ section.settings.message }}</span>
+      {%- if section.settings.link_text != blank -%}
+        <a href="{{ section.settings.link_url | default: '/pages/business-enquiry' }}" class="announcement-bar__link">
+          {{ section.settings.link_text }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Show announcement bar", "default": true },
+    { "type": "text", "id": "message", "label": "Announcement text", "default": "Global Import & Export Partner — Pharmaceuticals, Dry Fruits & Spices" },
+    { "type": "text", "id": "link_text", "label": "Link text", "default": "Request Bulk Quote" },
+    { "type": "url", "id": "link_url", "label": "Link URL" }
+  ]
+}
+{% endschema %}

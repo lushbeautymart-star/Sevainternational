@@ -1,0 +1,109 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "previous": "Previous",
+      "next": "Next",
+      "menu": "Menu",
+      "search": "Search"
+    },
+    "search": {
+      "title": "Search Catalogue",
+      "placeholder": "Search medicines, dry fruits, spices...",
+      "submit": "Search",
+      "no_results": "No products found matching \"{{ terms }}\".",
+      "results_with_count": {
+        "one": "{{ count }} result found for \"{{ terms }}\"",
+        "other": "{{ count }} results found for \"{{ terms }}\""
+      }
+    },
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
+    "404": {
+      "title": "Page Not Found",
+      "subtext": "The page you are looking for may have moved or is no longer available.",
+      "link": "Return to Home"
+    }
+  },
+  "sections": {
+    "header": {
+      "home": "Home",
+      "about": "About Us",
+      "pharmaceuticals": "Pharmaceuticals",
+      "dry_fruits_spices": "Dry Fruits & Spices",
+      "contact": "Contact Us",
+      "business_enquiry": "Business Enquiry",
+      "account": "Account",
+      "cart": "Cart"
+    },
+    "cart": {
+      "title": "Your Cart",
+      "empty": "Your cart is currently empty.",
+      "continue_shopping": "Explore Our Products",
+      "subtotal": "Subtotal",
+      "checkout": "Proceed to Checkout",
+      "request_quote": "Request Bulk Quote for Cart",
+      "remove": "Remove",
+      "quantity": "Quantity",
+      "note_placeholder": "Order notes, destination port, or packaging instructions..."
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "request_quote": "Request a Quote",
+      "sold_out": "Currently Unavailable",
+      "enquiry_only": "Enquiry Only",
+      "view_details": "View Details",
+      "quantity": "Quantity",
+      "related_products": "Related Products",
+      "specifications": "Product Specifications",
+      "packaging": "Packaging Details",
+      "available_sizes": "Available Sizes"
+    }
+  },
+  "collections": {
+    "general": {
+      "no_matches": "Products in this collection are being updated. Submit a business enquiry for our latest export catalogue.",
+      "sort_by": "Sort by",
+      "items_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      }
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "My Account",
+      "details": "Account Details",
+      "orders": "Order History",
+      "no_orders": "You have not placed any orders yet.",
+      "logout": "Sign Out"
+    },
+    "login": {
+      "title": "Customer Sign In",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign In",
+      "forgot_password": "Forgot your password?",
+      "create_account": "Create Account"
+    },
+    "register": {
+      "title": "Create Account",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "email": "Business Email",
+      "password": "Password",
+      "submit": "Create Account"
+    }
+  },
+  "quote_form": {
+    "title": "Request a Quote",
+    "subtitle": "Connect with our international trade team for pricing, bulk quantities, documentation, and shipping terms.",
+    "success": "Thank you for your business enquiry. Our trade coordination team will respond promptly.",
+    "error": "Please review the highlighted fields and try again."
+  }
+}

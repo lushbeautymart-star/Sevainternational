@@ -1,0 +1,24 @@
+<div id="CartDrawer" class="overlay-panel" aria-hidden="true" role="dialog" aria-label="{{ 'sections.cart.title' | t }}">
+  <div class="overlay-panel__backdrop" data-cart-close></div>
+  <div class="drawer-box">
+    <div class="drawer-box__head">
+      <h3 style="margin:0;font-size:20px;">{{ 'sections.cart.title' | t }}</h3>
+      <button type="button" class="icon-btn" data-cart-close aria-label="{{ 'general.accessibility.close' | t }}">
+        {% render 'icons', icon: 'close' %}
+      </button>
+    </div>
+    <div id="CartDrawerItems" class="drawer-box__body">
+      <p style="text-align:center;color:var(--color-text-muted);padding:40px 0;">{{ 'sections.cart.empty' | t }}</p>
+    </div>
+    <div class="drawer-box__foot">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <span style="font-weight:600;color:var(--color-text-muted);">{{ 'sections.cart.subtotal' | t }}</span>
+        <strong id="CartDrawerSubtotal" style="font-family:var(--font-heading);font-size:20px;color:var(--color-navy);">{{ cart.total_price | money }}</strong>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <a href="{{ routes.cart_url }}" class="btn btn--primary btn--block">{{ 'sections.cart.checkout' | t }}</a>
+        <button type="button" class="btn btn--outline btn--block" data-cart-close data-quote-trigger data-product-name="Bulk Cart Enquiry">{{ 'sections.cart.request_quote' | t }}</button>
+      </div>
+    </div>
+  </div>
+</div>

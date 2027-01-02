@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "pharma-hero": { "type": "pharma-hero", "settings": {} },
+    "pharma-categories": {
+      "type": "pharma-categories",
+      "blocks": {
+        "c1": { "type": "category", "settings": { "title": "Tablets", "desc": "Uncoated, film-coated, enteric & dispersible tablets." } },
+        "c2": { "type": "category", "settings": { "title": "Capsules", "desc": "Hard gelatin, softgel & sustained-release capsules." } },
+        "c3": { "type": "category", "settings": { "title": "Syrups and Suspensions", "desc": "Oral liquids, dry syrups & pediatric suspensions." } },
+        "c4": { "type": "category", "settings": { "title": "Injections", "desc": "Sterile vials, ampoules & parenteral formulations." } },
+        "c5": { "type": "category", "settings": { "title": "Antibiotics", "desc": "Broad-spectrum anti-infective medicines for global trade." } },
+        "c6": { "type": "category", "settings": { "title": "Pain Management Medicines", "desc": "Analgesics, antipyretics & anti-inflammatory lines." } },
+        "c7": { "type": "category", "settings": { "title": "Dermatology Medicines", "desc": "Prescription topical creams, ointments & gels." } },
+        "c8": { "type": "category", "settings": { "title": "Gastrointestinal Medicines", "desc": "PPIs, antacids, antispasmodics & GI formulations." } },
+        "c9": { "type": "category", "settings": { "title": "Cardiovascular Medicines", "desc": "Antihypertensives, statins & cardiac care drugs." } },
+        "c10": { "type": "category", "settings": { "title": "Vitamins and Supplements", "desc": "Multivitamins, minerals & clinical nutrition packs." } },
+        "c11": { "type": "category", "settings": { "title": "Other Pharmaceutical Formulations", "desc": "Custom hospital & institutional medicine sourcing." } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11"],
+      "settings": {}
+    },
+    "pharma-catalog": {
+      "type": "pharma-catalog",
+      "settings": { "collection": "pharmaceuticals", "products_limit": 12 }
+    },
+    "business-enquiry": {
+      "type": "business-enquiry",
+      "settings": {
+        "eyebrow": "Pharmaceutical Trade Desk",
+        "heading": "Bulk Medicine & Export Enquiry",
+        "subtitle": "Submit your product list, dosage strength, quantity, and destination country for a tailored quotation."
+      }
+    }
+  },
+  "order": ["pharma-hero", "pharma-categories", "pharma-catalog", "business-enquiry"]
+}

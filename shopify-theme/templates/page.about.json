@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "about-hero": { "type": "about-hero", "settings": {} },
+    "about-overview": { "type": "about-overview", "settings": {} },
+    "why-choose-us": {
+      "type": "why-choose-us",
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "icon": "shield", "title": "Quality-Focused Sourcing", "text": "Structured supplier evaluation and product verification across medicines, dry fruits, and spices." } },
+        "f2": { "type": "feature", "settings": { "icon": "handshake", "title": "Reliable Business Partnerships", "text": "Long-term collaboration built on transparent pricing, clear specifications, and dependable commitments." } },
+        "f3": { "type": "feature", "settings": { "icon": "globe", "title": "International Trade Opportunities", "text": "Cross-border sourcing and export readiness tailored for importers, exporters, and global distributors." } }
+      },
+      "block_order": ["f1", "f2", "f3"],
+      "settings": {}
+    },
+    "business-enquiry": { "type": "business-enquiry", "settings": {} }
+  },
+  "order": ["about-hero", "about-overview", "why-choose-us", "business-enquiry"]
+}

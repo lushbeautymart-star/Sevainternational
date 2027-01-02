@@ -1,0 +1,89 @@
+{%- assign pharma_collection = collections[section.settings.collection] | default: collections['pharmaceuticals'] -%}
+<section id="pharma-catalogue" class="section-pad">
+  <div class="container">
+    <div class="compliance-bar">
+      {% render 'icons', icon: 'info' %}
+      <div>
+        <strong>Regulatory &amp; Trade Notice:</strong> Prescription and restricted pharmaceutical medicines are offered strictly on an <strong>enquiry-only (B2B Request a Quote)</strong> basis, subject to applicable regulatory approvals and import licensing in the destination country.
+      </div>
+    </div>
+
+    <div class="section-header-row">
+      <div class="section-header">
+        <div class="eyebrow">Featured Medicines &amp; Catalogue</div>
+        <h2 class="section-title">{{ section.settings.heading }}</h2>
+        <p class="section-subtitle">{{ section.settings.subtitle }}</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;" data-filter-group data-filter-target="PharmaProductGrid">
+        <button type="button" class="btn btn--navy btn--sm" data-filter-btn="all">All</button>
+        <button type="button" class="btn btn--outline btn--sm" data-filter-btn="tablet">Tablets</button>
+        <button type="button" class="btn btn--outline btn--sm" data-filter-btn="capsule">Capsules</button>
+        <button type="button" class="btn btn--outline btn--sm" data-filter-btn="syrup">Syrups</button>
+        <button type="button" class="btn btn--outline btn--sm" data-filter-btn="injection">Injections</button>
+        <button type="button" class="btn btn--outline btn--sm" data-filter-btn="vitamin">Vitamins</button>
+      </div>
+    </div>
+
+    <div id="PharmaProductGrid" class="products-grid">
+      {%- if pharma_collection != blank and pharma_collection.products_count > 0 -%}
+        {%- for product in pharma_collection.products limit: section.settings.products_limit -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign sample_meds = "Tablets — General Formulations|Generic & Branded|Strip / Blister Packs,Capsules — Oral Formulations|Hard Gelatin & Softgel|Alu-Alu & Bottle Packs,Syrups & Suspensions|Oral Liquid Medicines|Amber Glass & PET Bottles,Injections — Parenteral|Sterile Vials & Ampoules|Hospital & Export Packs,Antibiotics Range|Anti-Infective Formulations|Bulk Carton Supply,Cardiovascular & GI|Chronic Care Portfolio|Regulatory Docs Supported,Dermatology Medicines|Medicated Topical Rx|Tube & Carton Export Packs,Vitamins & Supplements|Clinical Nutrition|Retail & Bulk MOQ" | split: "," -%}
+        {%- for item in sample_meds -%}
+          {%- assign parts = item | split: "|" -%}
+          <article class="product-card" data-product-tags="{{ parts[0] | downcase }}">
+            <div class="product-card__media">
+              {%- assign sample_img = forloop.index | modulo: 2 -%}
+              {%- if sample_img == 1 -%}
+                <img class="product-card__img" src="{{ 'division-pharma.jpg' | asset_url }}" alt="{{ parts[0] | escape }}" loading="lazy">
+              {%- else -%}
+                <img class="product-card__img" src="{{ 'hero-pharma-trade.jpg' | asset_url }}" alt="{{ parts[0] | escape }}" loading="lazy">
+              {%- endif -%}
+              <div class="product-card__badges">
+                <span class="badge badge--navy">Pharma</span>
+                <span class="badge badge--quote">Enquiry Only</span>
+              </div>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__category">Pharmaceuticals</div>
+              <h3 class="product-card__title">{{ parts[0] }}</h3>
+              <div class="product-card__meta">{{ parts[1] }} &bull; {{ parts[2] }}</div>
+              <div class="product-card__price product-card__price--quote">Price on Request</div>
+              <div class="product-card__actions">
+                <button type="button" class="btn btn--navy btn--sm btn--block" data-quote-trigger data-product-name="{{ parts[0] | escape }}" data-product-division="Pharmaceuticals - Medicines">Request a Quote</button>
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    <div class="cta-strip" style="margin-top:56px;">
+      <div>
+        <h3>Need Bulk Medicines or International Export Quotations?</h3>
+        <p>Submit your medicine list (generic name, dosage strength, dosage form, quantity, and destination country) for a coordinated B2B quotation.</p>
+      </div>
+      <button type="button" class="btn btn--gold btn--lg" data-quote-trigger data-product-division="Pharmaceuticals - Medicines">
+        International Medicine Enquiry
+        {% render 'icons', icon: 'arrow-right' %}
+      </button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pharma Catalogue",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pharmaceutical Product Catalogue" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Managed dynamically via your Shopify Admin 'Pharmaceuticals' collection with full specification metafields." },
+    { "type": "collection", "id": "collection", "label": "Pharmaceuticals Collection" },
+    { "type": "range", "id": "products_limit", "min": 4, "max": 24, "step": 4, "label": "Products to show", "default": 12 }
+  ],
+  "presets": [
+    { "name": "Pharma Catalogue" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,99 @@
+{%- liquid
+  assign pharma_url = section.settings.pharma_url | default: '/pages/pharmaceuticals'
+  assign dryfruits_url = section.settings.dryfruits_url | default: '/pages/dry-fruits-spices'
+-%}
+<section id="divisions" class="section-pad bg-grey">
+  <div class="container">
+    <div class="section-header section-header--center reveal">
+      <div class="eyebrow">{{ section.settings.eyebrow }}</div>
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      <p class="section-subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+
+    <div class="divisions-grid">
+      <article class="division-card reveal">
+        {%- if section.settings.pharma_image != blank -%}
+          <img class="division-card__media" src="{{ section.settings.pharma_image | image_url: width: 1200 }}" alt="Pharmaceuticals & Medicines" loading="lazy">
+        {%- else -%}
+          <img class="division-card__media" src="{{ 'division-pharma.jpg' | asset_url }}" alt="Pharmaceuticals & Medicines" loading="lazy">
+        {%- endif -%}
+        <div class="division-card__scrim"></div>
+        <div class="division-card__body">
+          <div class="division-card__tag">{% render 'icons', icon: 'pill' %} Division 01</div>
+          <h3 class="division-card__title">{{ section.settings.pharma_title }}</h3>
+          <p class="division-card__desc">{{ section.settings.pharma_desc }}</p>
+          <div class="division-card__tags">
+            <span class="division-card__pill">Tablets &amp; Capsules</span>
+            <span class="division-card__pill">Syrups &amp; Injections</span>
+            <span class="division-card__pill">Antibiotics</span>
+            <span class="division-card__pill">Vitamins &amp; Supplements</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="{{ pharma_url }}" class="btn btn--gold">
+              {{ section.settings.pharma_cta }}
+              {% render 'icons', icon: 'arrow-right' %}
+            </a>
+            <button type="button" class="btn btn--outline-light" data-quote-trigger data-product-division="Pharmaceuticals - Medicines">
+              Bulk Enquiry
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <article class="division-card reveal">
+        {%- if section.settings.dryfruits_image != blank -%}
+          <img class="division-card__media" src="{{ section.settings.dryfruits_image | image_url: width: 1200 }}" alt="Premium Dry Fruits & Spices" loading="lazy">
+        {%- else -%}
+          <img class="division-card__media" src="{{ 'division-dryfruits-spices.jpg' | asset_url }}" alt="Premium Dry Fruits & Spices" loading="lazy">
+        {%- endif -%}
+        <div class="division-card__scrim"></div>
+        <div class="division-card__body">
+          <div class="division-card__tag">{% render 'icons', icon: 'leaf' %} Division 02</div>
+          <h3 class="division-card__title">{{ section.settings.dryfruits_title }}</h3>
+          <p class="division-card__desc">{{ section.settings.dryfruits_desc }}</p>
+          <div class="division-card__tags">
+            <span class="division-card__pill">Almonds &amp; Cashews</span>
+            <span class="division-card__pill">Pistachios &amp; Walnuts</span>
+            <span class="division-card__pill">Turmeric &amp; Cardamom</span>
+            <span class="division-card__pill">Black Pepper &amp; Spices</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="{{ dryfruits_url }}" class="btn btn--gold">
+              {{ section.settings.dryfruits_cta }}
+              {% render 'icons', icon: 'arrow-right' %}
+            </a>
+            <button type="button" class="btn btn--outline-light" data-quote-trigger data-product-division="Dry Fruits & Spices">
+              Bulk Enquiry
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Two Business Divisions",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our Core Divisions" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Two Focused Pillars of International Trade" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Seva International Pvt. Ltd. concentrates exclusively on two core verticals to deliver specialized sourcing, responsive coordination, and consistent quality." },
+    { "type": "header", "content": "Division 1: Pharmaceuticals" },
+    { "type": "image_picker", "id": "pharma_image", "label": "Pharmaceuticals Image" },
+    { "type": "text", "id": "pharma_title", "label": "Title", "default": "Pharmaceuticals & Medicines" },
+    { "type": "textarea", "id": "pharma_desc", "label": "Description", "default": "Connecting businesses with pharmaceutical products through professional sourcing and international trade." },
+    { "type": "text", "id": "pharma_cta", "label": "CTA Label", "default": "Explore Pharmaceuticals" },
+    { "type": "url", "id": "pharma_url", "label": "CTA URL" },
+    { "type": "header", "content": "Division 2: Dry Fruits & Spices" },
+    { "type": "image_picker", "id": "dryfruits_image", "label": "Dry Fruits & Spices Image" },
+    { "type": "text", "id": "dryfruits_title", "label": "Title", "default": "Premium Dry Fruits & Spices" },
+    { "type": "textarea", "id": "dryfruits_desc", "label": "Description", "default": "Discover quality-focused sourcing and trading of premium dry fruits, nuts and spices." },
+    { "type": "text", "id": "dryfruits_cta", "label": "CTA Label", "default": "Explore Dry Fruits & Spices" },
+    { "type": "url", "id": "dryfruits_url", "label": "CTA URL" }
+  ],
+  "presets": [
+    { "name": "Two Business Divisions" }
+  ]
+}
+{% endschema %}

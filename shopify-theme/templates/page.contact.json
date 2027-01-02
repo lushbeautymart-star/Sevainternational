@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main-contact": { "type": "main-contact", "settings": {} },
+    "business-enquiry": { "type": "business-enquiry", "settings": {} }
+  },
+  "order": ["main-contact", "business-enquiry"]
+}

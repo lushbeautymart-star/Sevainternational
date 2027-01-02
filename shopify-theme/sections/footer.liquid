@@ -1,0 +1,121 @@
+{%- liquid
+  assign pharma_url = settings.pharma_page_url | default: '/pages/pharmaceuticals'
+  assign dryfruits_url = settings.dryfruits_spices_page_url | default: '/pages/dry-fruits-spices'
+  assign about_url = settings.about_page_url | default: '/pages/about-us'
+  assign contact_url = settings.contact_page_url | default: '/pages/contact'
+  assign enquiry_url = settings.enquiry_page_url | default: '/pages/business-enquiry'
+-%}
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="site-footer__top">
+      <div>
+        {%- assign footer_logo = settings.logo_footer | default: settings.logo -%}
+        {% render 'brand-logo', variant: 'light', logo_image: footer_logo %}
+        <p style="margin-top:18px;font-size:14px;line-height:1.65;max-width:340px;">
+          {{ section.settings.company_intro }}
+        </p>
+        <div class="social-links" aria-label="Social Media">
+          {%- if settings.social_linkedin != blank -%}<a href="{{ settings.social_linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">{% render 'icons', icon: 'linkedin' %}</a>{%- endif -%}
+          {%- if settings.social_facebook != blank -%}<a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{% render 'icons', icon: 'facebook' %}</a>{%- endif -%}
+          {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icons', icon: 'instagram' %}</a>{%- endif -%}
+          {%- if settings.social_twitter != blank -%}<a href="{{ settings.social_twitter }}" target="_blank" rel="noopener" aria-label="Twitter">{% render 'icons', icon: 'twitter' %}</a>{%- endif -%}
+          {%- if settings.social_youtube != blank -%}<a href="{{ settings.social_youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{% render 'icons', icon: 'youtube' %}</a>{%- endif -%}
+          {%- if settings.social_linkedin == blank and settings.social_facebook == blank and settings.social_instagram == blank -%}
+            <a href="#social-linkedin" aria-label="LinkedIn">{% render 'icons', icon: 'linkedin' %}</a>
+            <a href="#social-instagram" aria-label="Instagram">{% render 'icons', icon: 'instagram' %}</a>
+            <a href="#social-facebook" aria-label="Facebook">{% render 'icons', icon: 'facebook' %}</a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="{{ routes.root_url }}">Home</a></li>
+          <li><a href="{{ about_url }}">About Us</a></li>
+          <li><a href="/collections">All Collections</a></li>
+          <li><a href="{{ contact_url }}">Contact Us</a></li>
+          <li><a href="{{ enquiry_url }}">Business Enquiry</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Pharmaceuticals</h3>
+        <ul class="footer-links">
+          <li><a href="{{ pharma_url }}">All Medicines</a></li>
+          <li><a href="/collections/pharmaceuticals">Pharma Collection</a></li>
+          <li><a href="{{ pharma_url }}#pharma-categories">Tablets &amp; Capsules</a></li>
+          <li><a href="{{ pharma_url }}#pharma-categories">Syrups &amp; Injections</a></li>
+          <li><a href="{{ pharma_url }}#pharma-categories">Vitamins &amp; Supplements</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Dry Fruits &amp; Spices</h3>
+        <ul class="footer-links">
+          <li><a href="{{ dryfruits_url }}">Division Overview</a></li>
+          <li><a href="/collections/dry-fruits">Dry Fruits Collection</a></li>
+          <li><a href="/collections/spices">Spices Collection</a></li>
+          <li><a href="{{ dryfruits_url }}#dry-fruits-grid">Almonds, Cashews &amp; Nuts</a></li>
+          <li><a href="{{ dryfruits_url }}#spices-grid">Whole &amp; Ground Spices</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Contact Us</h3>
+        <div class="footer-contact">
+          <div class="footer-contact__item">
+            {% render 'icons', icon: 'map-pin' %}
+            <span>{{ settings.contact_address }}</span>
+          </div>
+          <div class="footer-contact__item">
+            {% render 'icons', icon: 'phone' %}
+            <a href="tel:{{ settings.contact_phone | remove: ' ' }}">{{ settings.contact_phone }}</a>
+          </div>
+          <div class="footer-contact__item">
+            {% render 'icons', icon: 'mail' %}
+            <a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a>
+          </div>
+          {%- if settings.contact_whatsapp != blank -%}
+            <div class="footer-contact__item">
+              {% render 'icons', icon: 'phone' %}
+              <a href="https://wa.me/{{ settings.contact_whatsapp | remove: '+' | remove: ' ' }}" target="_blank" rel="noopener">WhatsApp: {{ settings.contact_phone }}</a>
+            </div>
+          {%- endif -%}
+        </div>
+        <button type="button" class="btn btn--gold btn--sm" style="margin-top:18px;" data-quote-trigger>
+          Request a Quote
+        </button>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <div>&copy; {{ 'now' | date: '%Y' }} {{ settings.company_name | default: 'Seva International Pvt. Ltd.' }}. {{ section.settings.copyright_text }}</div>
+      <div class="footer-legal">
+        <a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}">Privacy Policy</a>
+        <a href="{{ shop.terms_of_service.url | default: '/policies/terms-of-service' }}">Terms and Conditions</a>
+        <a href="{{ enquiry_url }}">Business Enquiry</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "company_intro",
+      "label": "Company introduction",
+      "default": "Seva International Pvt. Ltd. is an international import-export company focused on quality-driven sourcing and trade across Pharmaceutical Medicines, Dry Fruits, and Spices."
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright suffix",
+      "default": "All rights reserved."
+    }
+  ]
+}
+{% endschema %}

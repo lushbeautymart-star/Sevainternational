@@ -1,0 +1,125 @@
+{%- comment -%}
+  Reusable Product Card for Pharmaceuticals, Dry Fruits, and Spices.
+  Automatically switches to Request a Quote for enquiry-only, prescription, or restricted pharma items.
+{%- endcomment -%}
+{%- liquid
+  assign is_pharma = false
+  assign p_type_down = product.type | downcase
+  assign p_tags_down = product.tags | join: ',' | downcase
+  assign division_label = 'Dry Fruits & Spices'
+
+  if p_type_down contains 'pharma' or p_type_down contains 'medicine' or p_type_down contains 'tablet' or p_type_down contains 'capsule' or p_type_down contains 'syrup' or p_type_down contains 'injection' or p_tags_down contains 'pharmaceutical' or p_tags_down contains 'medicine' or product.template_suffix == 'pharmaceutical'
+    assign is_pharma = true
+    assign division_label = 'Pharmaceuticals - Medicines'
+  endif
+
+  assign is_quote_only = false
+  if p_tags_down contains 'enquiry-only' or p_tags_down contains 'quote-only' or p_tags_down contains 'prescription' or p_tags_down contains 'restricted'
+    assign is_quote_only = true
+  endif
+  if is_pharma and settings.pharma_default_quote_only
+    unless p_tags_down contains 'direct-sale-approved'
+      assign is_quote_only = true
+    endunless
+  endif
+  if product.price == 0
+    assign is_quote_only = true
+  endif
+-%}
+<article class="product-card" data-product-tags="{{ product.tags | join: ' ' | escape }} {{ product.type | escape }}">
+  <a href="{{ product.url }}" class="product-card__media" aria-label="{{ product.title | escape }}">
+    {%- if product.featured_image != blank -%}
+      <img
+        class="product-card__img"
+        src="{{ product.featured_image | image_url: width: 640 }}"
+        alt="{{ product.featured_image.alt | default: product.title | escape }}"
+        loading="lazy"
+        width="640"
+        height="480"
+      >
+    {%- else -%}
+      {%- if is_pharma -%}
+        <img class="product-card__img" src="{{ 'division-pharma.jpg' | asset_url }}" alt="{{ product.title | escape }}" loading="lazy" width="640" height="480">
+      {%- else -%}
+        <img class="product-card__img" src="{{ 'division-dryfruits-spices.jpg' | asset_url }}" alt="{{ product.title | escape }}" loading="lazy" width="640" height="480">
+      {%- endif -%}
+    {%- endif -%}
+    <div class="product-card__badges">
+      {%- if is_pharma -%}
+        <span class="badge badge--navy">Pharma</span>
+      {%- else -%}
+        <span class="badge badge--emerald">{{ product.type | default: 'Dry Fruits & Spices' | truncate: 18 }}</span>
+      {%- endif -%}
+      {%- if is_quote_only -%}
+        <span class="badge badge--quote">{{ 'products.product.enquiry_only' | t }}</span>
+      {%- endif -%}
+    </div>
+  </a>
+
+  <div class="product-card__body">
+    <div class="product-card__category">
+      {%- if product.type != blank -%}
+        {{ product.type }}
+      {%- else -%}
+        {{ division_label }}
+      {%- endif -%}
+    </div>
+    <h3 class="product-card__title">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </h3>
+    {%- if product.metafields.custom.dosage_strength != blank or product.metafields.custom.packaging != blank -%}
+      <div class="product-card__meta">
+        {%- if product.metafields.custom.dosage_strength != blank -%}{{ product.metafields.custom.dosage_strength }}{%- endif -%}
+        {%- if product.metafields.custom.dosage_strength != blank and product.metafields.custom.packaging != blank %} &bull; {% endif -%}
+        {%- if product.metafields.custom.packaging != blank -%}{{ product.metafields.custom.packaging }}{%- endif -%}
+      </div>
+    {%- elsif product.description != blank -%}
+      <div class="product-card__meta">{{ product.description | strip_html | truncate: 78 }}</div>
+    {%- endif -%}
+
+    {%- if is_quote_only -%}
+      <div class="product-card__price product-card__price--quote">Price on Request &bull; Bulk &amp; Export</div>
+    {%- else -%}
+      <div class="product-card__price">{{ product.price | money }}</div>
+    {%- endif -%}
+
+    <div class="product-card__actions">
+      {%- if is_quote_only -%}
+        <button
+          type="button"
+          class="btn btn--navy btn--sm btn--block"
+          data-quote-trigger
+          data-product-name="{{ product.title | escape }}"
+          data-product-division="{{ division_label | escape }}"
+        >
+          {{ 'products.product.request_quote' | t }}
+        </button>
+      {%- elsif product.available -%}
+        <form method="post" action="{{ routes.cart_add_url }}" data-ajax-cart-form>
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="btn btn--primary btn--sm btn--block">{{ 'products.product.add_to_cart' | t }}</button>
+        </form>
+        <button
+          type="button"
+          class="btn btn--outline btn--sm btn--block"
+          data-quote-trigger
+          data-product-name="{{ product.title | escape }}"
+          data-product-division="{{ division_label | escape }}"
+        >
+          {{ 'products.product.request_quote' | t }}
+        </button>
+      {%- else -%}
+        <button
+          type="button"
+          class="btn btn--outline btn--sm btn--block"
+          data-quote-trigger
+          data-product-name="{{ product.title | escape }}"
+          data-product-division="{{ division_label | escape }}"
+        >
+          {{ 'products.product.request_quote' | t }}
+        </button>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

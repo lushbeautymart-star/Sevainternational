@@ -1,0 +1,29 @@
+{%- comment -%}
+  Reusable Seva International Pvt. Ltd. brand logo.
+  Accepts: variant ('dark' | 'light'), logo_image (optional image_picker)
+{%- endcomment -%}
+{%- assign is_light = false -%}
+{%- if variant == 'light' -%}{%- assign is_light = true -%}{%- endif -%}
+<a href="{{ routes.root_url }}" class="brand-logo{% if is_light %} brand-logo--light{% endif %}" aria-label="{{ settings.company_name | default: 'Seva International Pvt. Ltd.' }}">
+  {%- if logo_image != blank -%}
+    <img
+      src="{{ logo_image | image_url: width: 400 }}"
+      alt="{{ settings.company_name | default: 'Seva International Pvt. Ltd.' }}"
+      width="{{ settings.logo_width | default: 190 }}"
+      loading="eager"
+      style="max-width:{{ settings.logo_width | default: 190 }}px;height:auto;"
+    >
+  {%- else -%}
+    <svg class="brand-logo__mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="48" height="48" rx="10" fill="{% if is_light %}#147D64{% else %}#102B46{% endif %}"/>
+      <circle cx="24" cy="24" r="14" stroke="#C5A15A" stroke-width="2"/>
+      <ellipse cx="24" cy="24" rx="7" ry="14" stroke="#C5A15A" stroke-width="1.5"/>
+      <path d="M10.5 24H37.5" stroke="#C5A15A" stroke-width="1.5"/>
+      <path d="M19 19.5C20.5 17 27.5 17 28 20C28.5 22.8 19.5 23.2 20 26.8C20.4 29.8 27.4 30 29 27.2" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <span class="brand-logo__text">
+      <span class="brand-logo__name">SEVA</span>
+      <span class="brand-logo__sub">International Pvt. Ltd.</span>
+    </span>
+  {%- endif -%}
+</a>

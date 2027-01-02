@@ -1,0 +1,111 @@
+{%- liquid
+  assign pharma_url = settings.pharma_page_url | default: '/pages/pharmaceuticals'
+  assign dryfruits_url = settings.dryfruits_spices_page_url | default: '/pages/dry-fruits-spices'
+  assign about_url = settings.about_page_url | default: '/pages/about-us'
+  assign contact_url = settings.contact_page_url | default: '/pages/contact'
+  assign enquiry_url = settings.enquiry_page_url | default: '/pages/business-enquiry'
+-%}
+<header class="site-header" role="banner">
+  <div class="container site-header__inner">
+    <button type="button" class="icon-btn mobile-toggle" data-mobile-open aria-label="{{ 'general.accessibility.menu' | t }}">
+      {% render 'icons', icon: 'menu' %}
+    </button>
+
+    {% render 'brand-logo', variant: 'dark', logo_image: settings.logo %}
+
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <a href="{{ routes.root_url }}" class="site-nav__link{% if request.page_type == 'index' %} is-active{% endif %}">{{ 'sections.header.home' | t }}</a>
+      <a href="{{ about_url }}" class="site-nav__link{% if request.path contains 'about' %} is-active{% endif %}">{{ 'sections.header.about' | t }}</a>
+      <a href="{{ pharma_url }}" class="site-nav__link{% if request.path contains 'pharmaceutical' %} is-active{% endif %}">{{ 'sections.header.pharmaceuticals' | t }}</a>
+      <a href="{{ dryfruits_url }}" class="site-nav__link{% if request.path contains 'dry-fruit' or request.path contains 'spice' %} is-active{% endif %}">{{ 'sections.header.dry_fruits_spices' | t }}</a>
+      <a href="{{ contact_url }}" class="site-nav__link{% if request.path contains 'contact' %} is-active{% endif %}">{{ 'sections.header.contact' | t }}</a>
+    </nav>
+
+    <div class="header-actions">
+      {%- if section.settings.show_search -%}
+        <button type="button" class="icon-btn" data-search-toggle aria-label="{{ 'general.accessibility.search' | t }}">
+          {% render 'icons', icon: 'search' %}
+        </button>
+      {%- endif -%}
+
+      {%- if section.settings.show_account -%}
+        <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="icon-btn" aria-label="{{ 'sections.header.account' | t }}">
+          {% render 'icons', icon: 'user' %}
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.show_cart -%}
+        <button type="button" class="icon-btn" data-cart-open aria-label="{{ 'sections.header.cart' | t }}">
+          {% render 'icons', icon: 'cart' %}
+          <span class="cart-count{% if cart.item_count == 0 %} is-empty{% endif %}" data-cart-count>{{ cart.item_count }}</span>
+        </button>
+      {%- endif -%}
+
+      {%- if section.settings.show_enquiry_button -%}
+        <button
+          type="button"
+          class="btn btn--primary btn--sm header-enquiry-desktop"
+          data-quote-trigger
+          data-product-name=""
+        >
+          {{ section.settings.enquiry_button_label | default: 'Business Enquiry' }}
+        </button>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div id="HeaderSearchOverlay" class="search-bar-overlay">
+    <div class="container">
+      <form action="{{ routes.search_url }}" method="get" class="search-bar-form" role="search">
+        <input type="hidden" name="type" value="product">
+        <input
+          type="search"
+          name="q"
+          class="search-bar-input"
+          placeholder="{{ 'general.search.placeholder' | t }}"
+          value="{{ search.terms | escape }}"
+          aria-label="{{ 'general.accessibility.search' | t }}"
+        >
+        <button type="submit" class="btn btn--navy">{{ 'general.search.submit' | t }}</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<div id="MobileDrawer" class="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer__backdrop" data-mobile-close></div>
+  <div class="mobile-drawer__panel">
+    <div class="mobile-drawer__head">
+      {% render 'brand-logo', variant: 'dark', logo_image: settings.logo %}
+      <button type="button" class="icon-btn" data-mobile-close aria-label="{{ 'general.accessibility.close' | t }}">
+        {% render 'icons', icon: 'close' %}
+      </button>
+    </div>
+    <nav class="mobile-nav" aria-label="Mobile Navigation">
+      <a href="{{ routes.root_url }}" class="mobile-nav__link">{{ 'sections.header.home' | t }}</a>
+      <a href="{{ about_url }}" class="mobile-nav__link">{{ 'sections.header.about' | t }}</a>
+      <a href="{{ pharma_url }}" class="mobile-nav__link">{{ 'sections.header.pharmaceuticals' | t }}</a>
+      <a href="{{ dryfruits_url }}" class="mobile-nav__link">{{ 'sections.header.dry_fruits_spices' | t }}</a>
+      <a href="{{ contact_url }}" class="mobile-nav__link">{{ 'sections.header.contact' | t }}</a>
+      <a href="{{ enquiry_url }}" class="mobile-nav__link">{{ 'sections.header.business_enquiry' | t }}</a>
+    </nav>
+    <div style="margin-top:auto;">
+      <button type="button" class="btn btn--primary btn--block" data-mobile-close data-quote-trigger>
+        {{ section.settings.enquiry_button_label | default: 'Business Enquiry' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "checkbox", "id": "show_search", "label": "Show search icon", "default": true },
+    { "type": "checkbox", "id": "show_account", "label": "Show account icon", "default": true },
+    { "type": "checkbox", "id": "show_cart", "label": "Show cart icon", "default": true },
+    { "type": "checkbox", "id": "show_enquiry_button", "label": "Show Business Enquiry button", "default": true },
+    { "type": "text", "id": "enquiry_button_label", "label": "Enquiry button label", "default": "Business Enquiry" }
+  ]
+}
+{% endschema %}

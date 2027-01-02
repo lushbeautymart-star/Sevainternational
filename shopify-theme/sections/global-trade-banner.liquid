@@ -1,0 +1,56 @@
+<section class="global-banner">
+  {%- if section.settings.image != blank -%}
+    <img class="global-banner__bg" src="{{ section.settings.image | image_url: width: 2000 }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+  {%- else -%}
+    <img class="global-banner__bg" src="{{ 'banner-global-logistics.jpg' | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+  {%- endif -%}
+  <div class="global-banner__overlay"></div>
+  <div class="container">
+    <div class="global-banner__content reveal">
+      <div class="eyebrow eyebrow--light">{{ section.settings.eyebrow }}</div>
+      <h2 class="global-banner__title">{{ section.settings.heading }}</h2>
+      <p class="global-banner__text">{{ section.settings.text }}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;">
+        <button type="button" class="btn btn--gold btn--lg" data-quote-trigger>
+          {{ section.settings.cta_label }}
+          {% render 'icons', icon: 'arrow-right' %}
+        </button>
+        <a href="{{ section.settings.secondary_url | default: '/pages/contact' }}" class="btn btn--outline-light btn--lg">
+          Contact Trade Desk
+        </a>
+      </div>
+
+      <div class="global-banner__stats">
+        <div>
+          <div class="stat-item__value">2 Core Divisions</div>
+          <div class="stat-item__label">Pharmaceuticals &amp; Dry Fruits / Spices</div>
+        </div>
+        <div>
+          <div class="stat-item__value">B2B &amp; Export</div>
+          <div class="stat-item__label">Importers, Wholesalers &amp; Distributors</div>
+        </div>
+        <div>
+          <div class="stat-item__value">End-to-End</div>
+          <div class="stat-item__label">Sourcing, Packaging &amp; Trade Coordination</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Global Trade Banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Global Logistics & Sourcing" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your Partner in Global Trade." },
+    { "type": "textarea", "id": "text", "label": "Supporting text", "default": "Whether you are importing pharmaceutical formulations or sourcing bulk dry fruits and Indian spices, our team coordinates every step with reliability and professionalism." },
+    { "type": "text", "id": "cta_label", "label": "CTA Button Label", "default": "Let's Build Business Together" },
+    { "type": "url", "id": "secondary_url", "label": "Secondary button URL" }
+  ],
+  "presets": [
+    { "name": "Global Trade Banner" }
+  ]
+}
+{% endschema %}

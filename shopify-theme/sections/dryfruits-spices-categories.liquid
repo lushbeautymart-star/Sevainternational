@@ -1,0 +1,55 @@
+<section class="section-pad bg-grey">
+  <div class="container">
+    <div id="dry-fruits-grid" class="section-header section-header--center reveal">
+      <div class="eyebrow">Dry Fruits &amp; Nuts</div>
+      <h2 class="section-title">Premium Dry Fruits Categories</h2>
+      <p class="section-subtitle">Sorted, graded, and moisture-protected for retail packaging, wholesale distribution, and container exports.</p>
+    </div>
+
+    <div class="category-grid category-grid--3 reveal" style="margin-bottom:72px;">
+      {%- assign df_list = "Almonds|California & Mamra grades, vacuum & carton packs.|almonds,Cashews|Whole W180, W240 & W320 export grades.|cashews,Pistachios|Roasted, salted & raw kernel options.|pistachios,Walnuts|Light halves & broken kernels in airtight packs.|walnuts,Raisins|Golden, green & black sun-dried varieties.|raisins,Dates|Medjool, Ajwa & bulk pitted export grades.|dates" | split: "," -%}
+      {%- for item in df_list -%}
+        {%- assign parts = item | split: "|" -%}
+        <div class="category-tile category-tile--spice">
+          <div class="category-tile__icon">{% render 'icons', icon: 'leaf' %}</div>
+          <h3 class="category-tile__title">{{ parts[0] }}</h3>
+          <p class="category-tile__desc">{{ parts[1] }}</p>
+          <button type="button" class="category-tile__cta" style="background:transparent;border:0;padding:0;cursor:pointer;" data-quote-trigger data-product-name="{{ parts[0] | escape }}" data-product-division="Dry Fruits & Spices">
+            Request Bulk Quote {% render 'icons', icon: 'arrow-right' %}
+          </button>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div id="spices-grid" class="section-header section-header--center reveal">
+      <div class="eyebrow">Authentic Indian Spices</div>
+      <h2 class="section-title">Whole &amp; Ground Spices Categories</h2>
+      <p class="section-subtitle">Rich aroma, natural purity, and export-compliant packaging for global food importers and spice brands.</p>
+    </div>
+
+    <div class="category-grid reveal">
+      {%- assign sp_list = "Turmeric|Whole fingers & high-curcumin ground powder.,Black Pepper|Bold Tellicherry & Malabar peppercorns.,Cardamom|Hand-graded green cardamom pods & seeds.,Cloves|Aromatic whole buds & crushed spice packs.,Cinnamon|Selected rolls, quills & fine bark powder.,Cumin|Machine-cleaned whole jeera & ground cumin.,Coriander|Whole seeds & fragrant milled coriander.,Other Indian Spices|Chilli, fennel, fenugreek, mace & nutmeg." | split: "," -%}
+      {%- for item in sp_list -%}
+        {%- assign parts = item | split: "|" -%}
+        <div class="category-tile category-tile--spice">
+          <div class="category-tile__icon">{% render 'icons', icon: 'leaf' %}</div>
+          <h3 class="category-tile__title">{{ parts[0] }}</h3>
+          <p class="category-tile__desc">{{ parts[1] }}</p>
+          <button type="button" class="category-tile__cta" style="background:transparent;border:0;padding:0;cursor:pointer;" data-quote-trigger data-product-name="{{ parts[0] | escape }}" data-product-division="Dry Fruits & Spices">
+            Export Enquiry {% render 'icons', icon: 'arrow-right' %}
+          </button>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Dry Fruits & Spices Grid",
+  "settings": [],
+  "presets": [
+    { "name": "Dry Fruits & Spices Grid" }
+  ]
+}
+{% endschema %}

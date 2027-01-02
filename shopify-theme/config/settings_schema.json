@@ -1,0 +1,223 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Seva International Trade",
+    "theme_version": "2.0.0",
+    "theme_author": "Seva International Pvt. Ltd.",
+    "theme_documentation_url": "https://help.shopify.com/en/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Brand Identity",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Company Logo (Header)"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_footer",
+        "label": "Company Logo (Footer / Light Version)"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 100,
+        "max": 280,
+        "step": 10,
+        "unit": "px",
+        "label": "Logo width",
+        "default": 190
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image"
+      },
+      {
+        "type": "text",
+        "id": "company_name",
+        "label": "Company Legal Name",
+        "default": "Seva International Pvt. Ltd."
+      },
+      {
+        "type": "text",
+        "id": "company_tagline",
+        "label": "Company Tagline",
+        "default": "Connecting Global Markets. Delivering Quality."
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_navy",
+        "label": "Primary Navy Blue",
+        "default": "#102B46"
+      },
+      {
+        "type": "color",
+        "id": "color_emerald",
+        "label": "Accent Emerald Green",
+        "default": "#147D64"
+      },
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "Accent Gold",
+        "default": "#C5A15A"
+      },
+      {
+        "type": "color",
+        "id": "color_light_grey",
+        "label": "Surface Light Grey",
+        "default": "#F5F7F9"
+      },
+      {
+        "type": "color",
+        "id": "color_white",
+        "label": "Background White",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Body Text Color",
+        "default": "#1D2B3A"
+      },
+      {
+        "type": "color",
+        "id": "color_text_muted",
+        "label": "Muted Text Color",
+        "default": "#5B6B7C"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_heading_font",
+        "default": "plus_jakarta_sans_n7",
+        "label": "Heading Font"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "default": "inter_n4",
+        "label": "Body Font"
+      }
+    ]
+  },
+  {
+    "name": "Contact & Global Trade Details",
+    "settings": [
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "Business Email",
+        "default": "contact.sevainternational@gmail.com"
+      },
+      {
+        "type": "text",
+        "id": "contact_phone",
+        "label": "Phone Number",
+        "default": "+91 9119595951"
+      },
+      {
+        "type": "text",
+        "id": "contact_whatsapp",
+        "label": "WhatsApp Number (digits with country code)",
+        "default": "919119595951"
+      },
+      {
+        "type": "textarea",
+        "id": "contact_address",
+        "label": "Head Office Address",
+        "default": "Ground floor plot.303 Near Dhantoli park Abhyankar road, Dhantoli Nagpur,440012"
+      },
+      {
+        "type": "text",
+        "id": "business_hours",
+        "label": "Business Hours",
+        "default": "Mon – Sat: 9:30 AM – 6:30 PM IST"
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_linkedin",
+        "label": "LinkedIn URL"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "social_twitter",
+        "label": "X / Twitter URL"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube URL"
+      }
+    ]
+  },
+  {
+    "name": "Divisions & Navigation Links",
+    "settings": [
+      {
+        "type": "url",
+        "id": "pharma_page_url",
+        "label": "Pharmaceuticals Landing Page URL",
+        "info": "Defaults to /pages/pharmaceuticals if unset."
+      },
+      {
+        "type": "url",
+        "id": "dryfruits_spices_page_url",
+        "label": "Dry Fruits & Spices Landing Page URL",
+        "info": "Defaults to /pages/dry-fruits-spices if unset."
+      },
+      {
+        "type": "url",
+        "id": "about_page_url",
+        "label": "About Us Page URL",
+        "info": "Defaults to /pages/about-us if unset."
+      },
+      {
+        "type": "url",
+        "id": "contact_page_url",
+        "label": "Contact Us Page URL",
+        "info": "Defaults to /pages/contact if unset."
+      },
+      {
+        "type": "url",
+        "id": "enquiry_page_url",
+        "label": "Business Enquiry Page URL",
+        "info": "Defaults to /pages/business-enquiry if unset."
+      },
+      {
+        "type": "checkbox",
+        "id": "pharma_default_quote_only",
+        "label": "Force Request a Quote for Pharmaceutical products",
+        "default": true,
+        "info": "Keeps prescription and restricted medicines enquiry-only unless individual products are tagged 'direct-sale-approved'."
+      }
+    ]
+  }
+]

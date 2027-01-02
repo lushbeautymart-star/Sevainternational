@@ -1,0 +1,67 @@
+<section id="pharma-categories" class="section-pad bg-grey">
+  <div class="container">
+    <div class="section-header section-header--center reveal">
+      <div class="eyebrow">Therapeutic &amp; Dosage Categories</div>
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      <p class="section-subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+
+    <div class="category-grid reveal">
+      {%- for block in section.blocks -%}
+        <div class="category-tile" {{ block.shopify_attributes }}>
+          <div class="category-tile__icon">{% render 'icons', icon: 'pill' %}</div>
+          <h3 class="category-tile__title">{{ block.settings.title }}</h3>
+          <p class="category-tile__desc">{{ block.settings.desc }}</p>
+          <button
+            type="button"
+            class="category-tile__cta"
+            style="background:transparent;border:0;padding:0;cursor:pointer;"
+            data-quote-trigger
+            data-product-name="{{ block.settings.title | escape }}"
+            data-product-division="Pharmaceuticals - Medicines"
+          >
+            Enquire Now {% render 'icons', icon: 'arrow-right' %}
+          </button>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pharma Categories",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Medicine Categories" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Explore our comprehensive pharmaceutical sourcing portfolio across dosage forms and therapeutic segments." }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Medicine Category",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Category Name" },
+        { "type": "text", "id": "desc", "label": "Short description" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pharma Categories",
+      "blocks": [
+        { "type": "category", "settings": { "title": "Tablets", "desc": "Uncoated, film-coated, enteric & dispersible tablets." } },
+        { "type": "category", "settings": { "title": "Capsules", "desc": "Hard gelatin, softgel & sustained-release capsules." } },
+        { "type": "category", "settings": { "title": "Syrups and Suspensions", "desc": "Oral liquids, dry syrups & pediatric suspensions." } },
+        { "type": "category", "settings": { "title": "Injections", "desc": "Sterile vials, ampoules & parenteral formulations." } },
+        { "type": "category", "settings": { "title": "Antibiotics", "desc": "Broad-spectrum anti-infective medicines for global trade." } },
+        { "type": "category", "settings": { "title": "Pain Management Medicines", "desc": "Analgesics, antipyretics & anti-inflammatory lines." } },
+        { "type": "category", "settings": { "title": "Dermatology Medicines", "desc": "Prescription topical creams, ointments & gels." } },
+        { "type": "category", "settings": { "title": "Gastrointestinal Medicines", "desc": "PPIs, antacids, antispasmodics & GI formulations." } },
+        { "type": "category", "settings": { "title": "Cardiovascular Medicines", "desc": "Antihypertensives, statins & cardiac care drugs." } },
+        { "type": "category", "settings": { "title": "Vitamins and Supplements", "desc": "Multivitamins, minerals & clinical nutrition packs." } },
+        { "type": "category", "settings": { "title": "Other Pharmaceutical Formulations", "desc": "Custom hospital & institutional medicine sourcing." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

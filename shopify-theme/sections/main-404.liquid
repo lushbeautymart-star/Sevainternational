@@ -1,0 +1,19 @@
+<section class="section-pad text-center">
+  <div class="container" style="max-width:600px;">
+    <div style="font-family:var(--font-heading);font-size:84px;font-weight:800;color:var(--color-gold);line-height:1;">404</div>
+    <h1 class="section-title">{{ 'general.404.title' | t }}</h1>
+    <p class="section-subtitle" style="margin-bottom:28px;">{{ 'general.404.subtext' | t }}</p>
+    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
+      <a href="{{ routes.root_url }}" class="btn btn--primary btn--lg">{{ 'general.404.link' | t }}</a>
+      <a href="/pages/pharmaceuticals" class="btn btn--outline btn--lg">Pharmaceuticals</a>
+      <a href="/pages/dry-fruits-spices" class="btn btn--outline btn--lg">Dry Fruits &amp; Spices</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404 Page",
+  "settings": []
+}
+{% endschema %}

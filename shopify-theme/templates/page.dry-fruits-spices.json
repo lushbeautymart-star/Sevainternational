@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "dryfruits-spices-hero": { "type": "dryfruits-spices-hero", "settings": {} },
+    "dryfruits-spices-categories": { "type": "dryfruits-spices-categories", "settings": {} },
+    "dryfruits-spices-catalog": {
+      "type": "dryfruits-spices-catalog",
+      "settings": {
+        "dryfruits_collection": "dry-fruits",
+        "spices_collection": "spices"
+      }
+    },
+    "business-enquiry": {
+      "type": "business-enquiry",
+      "settings": {
+        "eyebrow": "Dry Fruits & Spices Trade Desk",
+        "heading": "Wholesale & Import-Export Enquiry",
+        "subtitle": "Request bulk pricing, pack sizes, samples, or container-load quotations for dry fruits and Indian spices."
+      }
+    }
+  },
+  "order": ["dryfruits-spices-hero", "dryfruits-spices-categories", "dryfruits-spices-catalog", "business-enquiry"]
+}

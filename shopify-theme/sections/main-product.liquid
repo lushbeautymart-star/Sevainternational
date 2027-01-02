@@ -1,0 +1,195 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign p_type_down = product.type | downcase
+  assign p_tags_down = product.tags | join: ',' | downcase
+  assign is_pharma = false
+  assign division_label = 'Dry Fruits & Spices'
+
+  if p_type_down contains 'pharma' or p_type_down contains 'medicine' or p_type_down contains 'tablet' or p_type_down contains 'capsule' or p_type_down contains 'syrup' or p_type_down contains 'injection' or p_tags_down contains 'pharmaceutical' or p_tags_down contains 'medicine' or product.template_suffix == 'pharmaceutical'
+    assign is_pharma = true
+    assign division_label = 'Pharmaceuticals - Medicines'
+  endif
+
+  assign is_quote_only = false
+  if p_tags_down contains 'enquiry-only' or p_tags_down contains 'quote-only' or p_tags_down contains 'prescription' or p_tags_down contains 'restricted'
+    assign is_quote_only = true
+  endif
+  if is_pharma and settings.pharma_default_quote_only
+    unless p_tags_down contains 'direct-sale-approved'
+      assign is_quote_only = true
+    endunless
+  endif
+  if current_variant.price == 0
+    assign is_quote_only = true
+  endif
+-%}
+
+<section class="section-pad">
+  <div class="container">
+    <nav class="breadcrumbs" style="color:var(--color-text-muted);margin-bottom:24px;" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}" style="color:var(--color-navy);">Home</a>
+      <span>/</span>
+      {%- if is_pharma -%}
+        <a href="/pages/pharmaceuticals" style="color:var(--color-navy);">Pharmaceuticals</a>
+      {%- else -%}
+        <a href="/pages/dry-fruits-spices" style="color:var(--color-navy);">Dry Fruits &amp; Spices</a>
+      {%- endif -%}
+      <span>/</span>
+      <span>{{ product.title }}</span>
+    </nav>
+
+    <div class="pdp-grid">
+      <div>
+        <div class="pdp-gallery__main">
+          {%- if product.featured_image != blank -%}
+            <img id="PdpMainImage" src="{{ product.featured_image | image_url: width: 1000 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}">
+          {%- elsif is_pharma -%}
+            <img id="PdpMainImage" src="{{ 'division-pharma.jpg' | asset_url }}" alt="{{ product.title | escape }}">
+          {%- else -%}
+            <img id="PdpMainImage" src="{{ 'division-dryfruits-spices.jpg' | asset_url }}" alt="{{ product.title | escape }}">
+          {%- endif -%}
+        </div>
+        {%- if product.images.size > 1 -%}
+          <div class="pdp-thumbs">
+            {%- for image in product.images limit: 5 -%}
+              <button type="button" class="pdp-thumb{% if forloop.first %} is-active{% endif %}" data-pdp-thumb data-full-src="{{ image | image_url: width: 1000 }}" aria-label="View image {{ forloop.index }}">
+                <img src="{{ image | image_url: width: 200 }}" alt="{{ image.alt | default: product.title | escape }}" loading="lazy">
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <span class="badge {% if is_pharma %}badge--navy{% else %}badge--emerald{% endif %}">{{ product.type | default: division_label }}</span>
+          {%- if is_quote_only -%}
+            <span class="badge badge--quote">{{ 'products.product.enquiry_only' | t }}</span>
+          {%- endif -%}
+        </div>
+
+        <h1 style="font-size:clamp(26px,3.2vw,36px);margin-bottom:8px;">{{ product.title }}</h1>
+
+        {%- if product.vendor != blank -%}
+          <p style="font-size:14px;color:var(--color-text-muted);margin-bottom:10px;">Brand / Source: <strong style="color:var(--color-navy);">{{ product.vendor }}</strong></p>
+        {%- endif -%}
+
+        {%- if is_quote_only -%}
+          <div class="pdp-price" style="font-size:20px;color:var(--color-gold-dark);">Price on Request &bull; Bulk &amp; International Trade</div>
+        {%- else -%}
+          <div class="pdp-price">{{ current_variant.price | money }}</div>
+        {%- endif -%}
+
+        {%- if product.description != blank -%}
+          <div style="color:var(--color-text-muted);font-size:15px;margin-bottom:22px;">{{ product.description }}</div>
+        {%- endif -%}
+
+        {%- if is_pharma and is_quote_only -%}
+          <div class="compliance-bar" style="margin-bottom:20px;">
+            {% render 'icons', icon: 'info' %}
+            <div>Prescription and restricted medicines are supplied on an enquiry-only basis in accordance with applicable regulatory requirements.</div>
+          </div>
+        {%- endif -%}
+
+        {%- unless is_quote_only -%}
+          {% form 'product', product, data-ajax-cart-form: '' %}
+            {%- unless product.has_only_default_variant -%}
+              <div class="form-field" style="margin-bottom:16px;">
+                <label class="form-label" for="ProductVariantSelect">Select Variant / Pack Size</label>
+                <select id="ProductVariantSelect" name="id" class="form-select">
+                  {%- for variant in product.variants -%}
+                    <option value="{{ variant.id }}" {% if variant == current_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                      {{ variant.title }} — {{ variant.price | money }}{% unless variant.available %} (Unavailable){% endunless %}
+                    </option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- else -%}
+              <input type="hidden" name="id" value="{{ current_variant.id }}">
+            {%- endunless -%}
+
+            <div class="qty-row" style="margin-bottom:16px;">
+              <label class="form-label" for="PdpQuantity">{{ 'products.product.quantity' | t }}</label>
+              <div class="qty-control">
+                <button type="button" data-qty-minus aria-label="Decrease quantity">&minus;</button>
+                <input id="PdpQuantity" type="number" name="quantity" value="1" min="1">
+                <button type="button" data-qty-plus aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+
+            <div class="pdp-actions">
+              <button type="submit" class="btn btn--primary btn--lg btn--block" {% unless current_variant.available %}disabled{% endunless %}>
+                {%- if current_variant.available -%}
+                  {{ 'products.product.add_to_cart' | t }}
+                {%- else -%}
+                  {{ 'products.product.sold_out' | t }}
+                {%- endif -%}
+              </button>
+              <button
+                type="button"
+                class="btn btn--outline btn--lg btn--block"
+                data-quote-trigger
+                data-product-name="{{ product.title | escape }}"
+                data-product-division="{{ division_label | escape }}"
+              >
+                {{ 'products.product.request_quote' | t }}
+              </button>
+            </div>
+          {% endform %}
+        {%- else -%}
+          <div class="pdp-actions">
+            <button
+              type="button"
+              class="btn btn--navy btn--lg btn--block"
+              data-quote-trigger
+              data-product-name="{{ product.title | escape }}"
+              data-product-division="{{ division_label | escape }}"
+            >
+              {{ 'products.product.request_quote' | t }}
+              {% render 'icons', icon: 'arrow-right' %}
+            </button>
+          </div>
+        {%- endunless -%}
+
+        <h3 style="font-size:18px;margin-top:28px;margin-bottom:10px;">{{ 'products.product.specifications' | t }}</h3>
+        <table class="spec-table">
+          <tbody>
+            <tr><th>Product Name</th><td>{{ product.title }}</td></tr>
+            <tr><th>Division</th><td>{{ division_label }}</td></tr>
+            {%- if product.metafields.custom.generic_name != blank -%}
+              <tr><th>Generic Name</th><td>{{ product.metafields.custom.generic_name }}</td></tr>
+            {%- endif -%}
+            {%- if product.vendor != blank -%}
+              <tr><th>Brand / Manufacturer</th><td>{{ product.vendor }}</td></tr>
+            {%- endif -%}
+            {%- if product.metafields.custom.manufacturer != blank -%}
+              <tr><th>Manufacturer</th><td>{{ product.metafields.custom.manufacturer }}</td></tr>
+            {%- endif -%}
+            {%- if product.metafields.custom.dosage_strength != blank -%}
+              <tr><th>Dosage Strength</th><td>{{ product.metafields.custom.dosage_strength }}</td></tr>
+            {%- endif -%}
+            {%- if product.metafields.custom.dosage_form != blank -%}
+              <tr><th>Dosage Form</th><td>{{ product.metafields.custom.dosage_form }}</td></tr>
+            {%- endif -%}
+            {%- if product.metafields.custom.packaging != blank -%}
+              <tr><th>Packaging Details</th><td>{{ product.metafields.custom.packaging }}</td></tr>
+            {%- endif -%}
+            {%- if product.metafields.custom.available_sizes != blank -%}
+              <tr><th>Available Sizes</th><td>{{ product.metafields.custom.available_sizes }}</td></tr>
+            {%- endif -%}
+            {%- if product.metafields.custom.origin != blank -%}
+              <tr><th>Origin</th><td>{{ product.metafields.custom.origin }}</td></tr>
+            {%- endif -%}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Detail",
+  "settings": []
+}
+{% endschema %}

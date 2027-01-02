@@ -1,0 +1,105 @@
+{%- liquid
+  assign df_col = collections[section.settings.dryfruits_collection] | default: collections['dry-fruits']
+  assign sp_col = collections[section.settings.spices_collection] | default: collections['spices']
+-%}
+<section id="dryfruits-spices-catalogue" class="section-pad">
+  <div class="container">
+    <div class="section-header-row">
+      <div class="section-header">
+        <div class="eyebrow">Shopify Dynamic Collections</div>
+        <h2 class="section-title">Featured Dry Fruits</h2>
+        <p class="section-subtitle">Available in consumer pouches, vacuum tins, and 10kg / 25kg bulk export cartons.</p>
+      </div>
+      <a href="/collections/dry-fruits" class="btn btn--outline btn--sm">View All Dry Fruits</a>
+    </div>
+
+    <div class="products-grid" style="margin-bottom:64px;">
+      {%- if df_col != blank and df_col.products_count > 0 -%}
+        {%- for product in df_col.products limit: 8 -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign sample_df = "Premium Whole Almonds|250g, 500g, 1kg, 10kg Carton,Whole Cashews W240|Vacuum Tins & 10kg Bulk,Roasted Pistachios|500g Pouch, 5kg Export Pack,Walnut Light Halves|Airtight Pouches & Bulk Cartons" | split: "," -%}
+        {%- for item in sample_df -%}
+          {%- assign parts = item | split: "|" -%}
+          <article class="product-card">
+            <div class="product-card__media">
+              <img class="product-card__img" src="{{ 'division-dryfruits-spices.jpg' | asset_url }}" alt="{{ parts[0] | escape }}" loading="lazy">
+              <div class="product-card__badges"><span class="badge badge--emerald">Dry Fruits</span></div>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__category">Dry Fruits</div>
+              <h3 class="product-card__title">{{ parts[0] }}</h3>
+              <div class="product-card__meta">Available sizes: {{ parts[1] }}</div>
+              <div class="product-card__price product-card__price--quote">Wholesale &amp; Export</div>
+              <div class="product-card__actions">
+                <button type="button" class="btn btn--primary btn--sm btn--block" data-quote-trigger data-product-name="{{ parts[0] | escape }}" data-product-division="Dry Fruits & Spices">Request a Quote</button>
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    <div class="section-header-row">
+      <div class="section-header">
+        <div class="eyebrow">Shopify Dynamic Collections</div>
+        <h2 class="section-title">Featured Indian Spices</h2>
+        <p class="section-subtitle">Sourced fresh and packed in moisture-sealed food-grade bags for domestic and international shipping.</p>
+      </div>
+      <a href="/collections/spices" class="btn btn--outline btn--sm">View All Spices</a>
+    </div>
+
+    <div class="products-grid">
+      {%- if sp_col != blank and sp_col.products_count > 0 -%}
+        {%- for product in sp_col.products limit: 8 -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign sample_sp = "Turmeric Fingers & Powder|1kg, 5kg, 25kg PP/Kraft Bags,Black Pepper Bold|Cleaned & Export Graded,Green Cardamom Pods|Vacuum Foil Packs & Bulk Tins,Cumin & Coriander|Whole & Ground Export Packs" | split: "," -%}
+        {%- for item in sample_sp -%}
+          {%- assign parts = item | split: "|" -%}
+          <article class="product-card">
+            <div class="product-card__media">
+              <img class="product-card__img" src="{{ 'hero-dryfruits-spices.jpg' | asset_url }}" alt="{{ parts[0] | escape }}" loading="lazy">
+              <div class="product-card__badges"><span class="badge badge--gold">Spices</span></div>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__category">Spices</div>
+              <h3 class="product-card__title">{{ parts[0] }}</h3>
+              <div class="product-card__meta">Packaging: {{ parts[1] }}</div>
+              <div class="product-card__price product-card__price--quote">Wholesale &amp; Export</div>
+              <div class="product-card__actions">
+                <button type="button" class="btn btn--primary btn--sm btn--block" data-quote-trigger data-product-name="{{ parts[0] | escape }}" data-product-division="Dry Fruits & Spices">Request a Quote</button>
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    <div class="cta-strip" style="margin-top:56px;">
+      <div>
+        <h3>Wholesale, Bulk Order &amp; Import-Export Enquiries</h3>
+        <p>Looking for private-label retail packs, bulk cartons, or full container loads of dry fruits and Indian spices? Let's discuss specifications and shipping terms.</p>
+      </div>
+      <button type="button" class="btn btn--gold btn--lg" data-quote-trigger data-product-division="Dry Fruits & Spices">
+        Bulk Order Enquiry
+        {% render 'icons', icon: 'arrow-right' %}
+      </button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Dry Fruits & Spices List",
+  "settings": [
+    { "type": "collection", "id": "dryfruits_collection", "label": "Dry Fruits Collection" },
+    { "type": "collection", "id": "spices_collection", "label": "Spices Collection" }
+  ],
+  "presets": [
+    { "name": "Dry Fruits & Spices List" }
+  ]
+}
+{% endschema %}

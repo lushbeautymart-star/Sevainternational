@@ -1,0 +1,57 @@
+<section class="page-hero" style="padding:72px 0;">
+  <img class="page-hero__bg" src="{{ 'banner-global-logistics.jpg' | asset_url }}" alt="Product Collections">
+  <div class="page-hero__overlay"></div>
+  <div class="container">
+    <div class="page-hero__content">
+      <div class="eyebrow eyebrow--light">Primary Collections</div>
+      <h1 class="page-hero__title">Our Trade Collections</h1>
+      <p class="page-hero__text">Focused exclusively on Pharmaceuticals, Dry Fruits, and Spices for global B2B sourcing and e-commerce.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="products-grid products-grid--3">
+      <article class="division-card" style="min-height:420px;">
+        <img class="division-card__media" src="{{ 'division-pharma.jpg' | asset_url }}" alt="Pharmaceuticals">
+        <div class="division-card__scrim"></div>
+        <div class="division-card__body" style="padding:32px;">
+          <div class="division-card__tag">Collection 01</div>
+          <h2 class="division-card__title" style="font-size:28px;">Pharmaceuticals</h2>
+          <p class="division-card__desc">Tablets, capsules, syrups, injections, antibiotics, and specialized formulations.</p>
+          <a href="/collections/pharmaceuticals" class="btn btn--gold btn--sm">View Collection {% render 'icons', icon: 'arrow-right' %}</a>
+        </div>
+      </article>
+
+      <article class="division-card" style="min-height:420px;">
+        <img class="division-card__media" src="{{ 'division-dryfruits-spices.jpg' | asset_url }}" alt="Dry Fruits">
+        <div class="division-card__scrim"></div>
+        <div class="division-card__body" style="padding:32px;">
+          <div class="division-card__tag">Collection 02</div>
+          <h2 class="division-card__title" style="font-size:28px;">Dry Fruits</h2>
+          <p class="division-card__desc">Almonds, cashews, pistachios, walnuts, raisins, and export-grade dates.</p>
+          <a href="/collections/dry-fruits" class="btn btn--gold btn--sm">View Collection {% render 'icons', icon: 'arrow-right' %}</a>
+        </div>
+      </article>
+
+      <article class="division-card" style="min-height:420px;">
+        <img class="division-card__media" src="{{ 'hero-dryfruits-spices.jpg' | asset_url }}" alt="Spices">
+        <div class="division-card__scrim"></div>
+        <div class="division-card__body" style="padding:32px;">
+          <div class="division-card__tag">Collection 03</div>
+          <h2 class="division-card__title" style="font-size:28px;">Spices</h2>
+          <p class="division-card__desc">Turmeric, black pepper, cardamom, cloves, cinnamon, cumin, and coriander.</p>
+          <a href="/collections/spices" class="btn btn--gold btn--sm">View Collection {% render 'icons', icon: 'arrow-right' %}</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "List Collections",
+  "settings": []
+}
+{% endschema %}

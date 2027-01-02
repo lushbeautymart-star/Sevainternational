@@ -1,0 +1,29 @@
+{
+  "name": "Header Group",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "enabled": true,
+        "message": "Global Import & Export Partner — Pharmaceuticals, Dry Fruits & Spices",
+        "link_text": "Request Bulk Quote",
+        "link_url": "#business-enquiry"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "show_search": true,
+        "show_account": true,
+        "show_cart": true,
+        "show_enquiry_button": true,
+        "enquiry_button_label": "Business Enquiry"
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

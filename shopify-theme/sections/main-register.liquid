@@ -1,0 +1,41 @@
+<section class="section-pad bg-grey">
+  <div class="container" style="max-width:500px;">
+    <div class="enquiry-card">
+      <div class="eyebrow">Buyer Portal</div>
+      <h1 style="font-size:28px;margin-bottom:20px;">{{ 'customer.register.title' | t }}</h1>
+      {% form 'create_customer' %}
+        {%- if form.errors -%}
+          <div class="form-notice form-notice--error">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label" for="FirstName">{{ 'customer.register.first_name' | t }}</label>
+            <input class="form-input" type="text" name="customer[first_name]" id="FirstName" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="LastName">{{ 'customer.register.last_name' | t }}</label>
+            <input class="form-input" type="text" name="customer[last_name]" id="LastName" required>
+          </div>
+          <div class="form-field form-field--full">
+            <label class="form-label" for="RegisterEmail">{{ 'customer.register.email' | t }}</label>
+            <input class="form-input" type="email" name="customer[email]" id="RegisterEmail" required>
+          </div>
+          <div class="form-field form-field--full">
+            <label class="form-label" for="RegisterPassword">{{ 'customer.register.password' | t }}</label>
+            <input class="form-input" type="password" name="customer[password]" id="RegisterPassword" required>
+          </div>
+          <div class="form-field form-field--full">
+            <button type="submit" class="btn btn--primary btn--lg btn--block">{{ 'customer.register.submit' | t }}</button>
+          </div>
+        </div>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer Register",
+  "settings": []
+}
+{% endschema %}

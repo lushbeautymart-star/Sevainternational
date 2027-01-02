@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "business-enquiry": { "type": "business-enquiry", "settings": {} }
+  },
+  "order": ["business-enquiry"]
+}

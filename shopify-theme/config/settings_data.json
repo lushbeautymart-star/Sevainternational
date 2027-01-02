@@ -1,0 +1,22 @@
+{
+  "current": {
+    "company_name": "Seva International Pvt. Ltd.",
+    "company_tagline": "Connecting Global Markets. Delivering Quality.",
+    "logo_width": 190,
+    "color_navy": "#102B46",
+    "color_emerald": "#147D64",
+    "color_gold": "#C5A15A",
+    "color_light_grey": "#F5F7F9",
+    "color_white": "#FFFFFF",
+    "color_text": "#1D2B3A",
+    "color_text_muted": "#5B6B7C",
+    "type_heading_font": "plus_jakarta_sans_n7",
+    "type_body_font": "inter_n4",
+    "contact_email": "contact.sevainternational@gmail.com",
+    "contact_phone": "+91 9119595951",
+    "contact_whatsapp": "919119595951",
+    "contact_address": "Ground floor plot.303 Near Dhantoli park Abhyankar road, Dhantoli Nagpur,440012",
+    "business_hours": "Mon – Sat: 9:30 AM – 6:30 PM IST",
+    "pharma_default_quote_only": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main-product": { "type": "main-product", "settings": {} },
+    "related-products": { "type": "related-products", "settings": {} },
+    "business-enquiry": {
+      "type": "business-enquiry",
+      "settings": {
+        "eyebrow": "Pharmaceutical Trade Desk",
+        "heading": "Bulk Medicine Enquiry",
+        "subtitle": "Prescription and restricted medicines are supplied strictly on a B2B Request a Quote basis."
+      }
+    }
+  },
+  "order": ["main-product", "related-products", "business-enquiry"]
+}
